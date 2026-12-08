@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>이륙 포트폴리오</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./style/reset.css" />
+    <link rel="stylesheet" href="./style/style.css" />
+    <script
+      src="https://code.jquery.com/jquery-4.0.0.min.js"
+      integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao="
+      crossorigin="anonymous"
+    ></script>
+    <script src="./js/script.js" defer></script>
+  </head>
+
+  <body>
+    <div id="status">
+      <img class="bg-img" src="./assets/bg-img.png" alt="배경" />
+
+      <div class="cloud-layer cloud-back">
+        <div class="cloud-track">
+          <img src="./assets/cloud1.png" alt="구름1" />
+          <img src="./assets/cloud1.png" alt="구름1" />
+        </div>
+      </div>
+
+      <div class="cloud-layer cloud-front">
+        <div class="cloud-track">
+          <img src="./assets/cloud2.png" alt="구름2" />
+          <img src="./assets/cloud2.png" alt="구름2" />
+        </div>
+      </div>
+
+      <img class="airplane-img" src="./assets/airplane.png" alt="비행기 날개" />
+
+      <div class="window-wrap">
+        <div class="cabin">
+          <a
+            class="shade"
+            href="https://app.notion.com/p/350b7bb45c9c807e9e20fa9d3a31969a?source=copy_link"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="이륙의 포트폴리오 보러가기"
+          >
+            <span class="shade-body">
+              <span class="shade-text"
+                >이륙의<br />포트폴리오<br />보러가기 →</span
+              >
+            </span>
+          </a>
+
+          <img class="window-img" src="./assets/window.png" alt="비행기 창문" />
+          <p class="hint">스크롤해서 덮개를 내려보세요</p>
+        </div>
+      </div>
+
+      <img class="star-bg" src="./assets/star.png" alt="별들" />
+
+      <button
+        type="button"
+        class="star-trigger"
+        id="star-trigger"
+        aria-label="별 연결하기"
+      >
+        <img src="./assets/star2.png" alt="시작 별" />
+      </button>
+
+      <svg
+        class="constellation-svg"
+        id="constellation-svg"
+        viewBox="0 0 1920 1080"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <polyline
+          id="star-line"
+          points="66,686 673,623 826,388 1696,495 1772,148"
+          pathLength="1"
+          fill="none"
+          stroke="#fff3a1"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+      <svg
+        class="star-labels"
+        viewBox="0 0 1920 1080"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <text class="label-click" x="677" y="563">클릭</text>
+        <g class="label-menu">
+          <text x="68" y="648">대표작</text>
+          <text x="826" y="350">대표굿즈</text>
+          <text x="1668" y="457">페어</text>
+          <text x="1800" y="200">sns</text>
+        </g>
+      </svg>
+
+      <button
+        type="button"
+        id="work-trigger"
+        aria-label="대표작 보기"
+        aria-expanded="false"
+      ></button>
+
+      <div class="gallery works">
+        <img src="./assets/card1.png" alt="대표작 1" />
+        <img src="./assets/card2.png" alt="대표작 2" />
+        <img src="./assets/card3.png" alt="대표작 3" />
+        <img src="./assets/card4.png" alt="대표작 4" />
+      </div>
+      <button
+        type="button"
+        id="goods-trigger"
+        aria-label="대표굿즈 보기"
+        aria-expanded="false"
+      ></button>
+      <a
+        id="fair-link"
+        href="https://twolyug.github.io/sif_twolyug/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="서울일러스트레이션페어 V.22 페이지 보기"
+      ></a>
+      <button
+        type="button"
+        id="sns-trigger"
+        aria-label="SNS 보기"
+        aria-expanded="false"
+      ></button>
+
+      <nav class="sns-menu" aria-label="이륙 SNS">
+        <a
+          href="https://x.com/twolyug"
+          target="_blank"
+          rel="noopener noreferrer"
+          >트위터 ↗</a
+        >
+        <a
+          href="https://www.instagram.com/twolyug/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >인스타 ↗</a
+        >
+        <a
+          href="https://youtube.com/@twolyug?si=4eBonobLLaconBgG"
+          target="_blank"
+          rel="noopener noreferrer"
+          >유튜브 ↗</a
+        >
+      </nav>
+      <div class="gallery goods">
+        <img src="./assets/card5.png" alt="대표굿즈 1" />
+        <img src="./assets/card6.png" alt="대표굿즈 2" />
+        <img src="./assets/card7.png" alt="대표굿즈 3" />
+        <img src="./assets/card8.png" alt="대표굿즈 4" />
+      </div>
+
+      <div class="text intro">
+        <h1>글자를 싣고<br />종이라는 활주로 위를 달립니다.</h1>
+        <p>
+          캘리그라피 작가 이륙의 포트폴리오 페이지입니다.<br />승객 여러분, 잠시
+          후 낭만을 향해 '이륙'합니다.
+        </p>
+      </div>
+
+      <p class="text title">이륙의<br />포트폴리오</p>
+    </div>
+  </body>
+</html>

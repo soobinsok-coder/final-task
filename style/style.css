@@ -1,0 +1,520 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+html {
+  background: #c7e5ff;
+  transition: background 1.4s ease;
+}
+html.is-down {
+  background: #0d1722;
+}
+
+#status {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+#status img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.bg-img {
+  object-fit: cover;
+  z-index: 0;
+  transition: filter 1.4s ease;
+}
+
+.cloud-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: filter 1.4s ease;
+}
+
+.cloud-track {
+  display: flex;
+  width: 200%;
+  height: 100%;
+  will-change: transform;
+}
+
+#status .cloud-track img {
+  position: relative;
+  inset: auto;
+  flex: 0 0 50%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cloud-back .cloud-track {
+  animation: cloudMove 90s linear infinite;
+  opacity: 0.7;
+}
+
+.cloud-front .cloud-track {
+  animation: cloudMove 50s linear infinite;
+}
+
+@keyframes cloudMove {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.airplane-img {
+  object-fit: cover;
+  z-index: 2;
+  transform: scaleX(0.97);
+  transform-origin: left center;
+  transition: filter 1.4s ease;
+}
+
+.window-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.cabin {
+  position: absolute;
+  inset: 0;
+  transform-origin: 68% 50%;
+  animation: cabinFloat 4.8s ease-in-out infinite;
+}
+
+@keyframes cabinFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(-4px, -7px, 0) rotate(-0.45deg);
+  }
+  50% {
+    transform: translate3d(3px, 4px, 0) rotate(0.35deg);
+  }
+  75% {
+    transform: translate3d(-2px, -5px, 0) rotate(-0.25deg);
+  }
+}
+
+.shade {
+  position: absolute;
+  left: 53.4%;
+  top: 11.1%;
+  width: 25.4%;
+  height: 78.9%;
+  border-radius: 50% / 42%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+  cursor: pointer;
+}
+
+html.is-down .shade {
+  pointer-events: auto;
+}
+
+.shade-body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-100%);
+  transition: transform 1.4s cubic-bezier(0.3, 0.7, 0.2, 1);
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.05) 0 2px,
+      transparent 2px 14px
+    ),
+    #d8dce1;
+  border-bottom: 10px solid #b9bec5;
+}
+
+html.is-down .shade-body {
+  transform: translateY(0);
+}
+
+.shade-text {
+  font-family: "Gowun Dodum", sans-serif;
+  font-size: clamp(1rem, 1.6vw, 2rem);
+  line-height: 1.5;
+  text-align: center;
+  color: #26303a;
+  word-break: keep-all;
+}
+
+.window-img {
+  object-fit: contain;
+  z-index: 1;
+  transition: filter 1.4s ease;
+}
+
+.hint {
+  position: absolute;
+  left: 53.4%;
+  top: 11.1%;
+  width: 25.4%;
+  height: 78.9%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: "Gowun Dodum", sans-serif;
+  font-size: clamp(0.65rem, 0.85vw, 0.9rem);
+  color: #26303a;
+  word-break: keep-all;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+html.is-down .hint {
+  opacity: 0;
+}
+
+.night-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 16, 34, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+  transition: opacity 1.4s ease;
+}
+
+html.is-down .night-overlay {
+  opacity: 1;
+}
+
+.star-bg,
+.star-trigger,
+.constellation-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.star-bg {
+  object-fit: cover;
+  opacity: 0;
+  z-index: 5;
+  transition: opacity 1.2s ease;
+}
+
+.star-trigger {
+  background: none;
+  border: 0;
+  padding: 0;
+  opacity: 0;
+  z-index: 7;
+  transition: opacity 1.2s ease;
+}
+
+.star-trigger img {
+  object-fit: cover;
+}
+
+html.is-down .star-bg,
+html.is-down .star-trigger {
+  opacity: 1;
+}
+
+.star-trigger::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - max(14.95vw, 26.58vh));
+  top: calc(50% + max(4.32vw, 7.69vh));
+  width: max(5.2vw, 9.2vh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+html.is-down .star-trigger::after {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.constellation-svg {
+  z-index: 4;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+#star-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.5s ease-out;
+}
+
+html.is-down.is-linked .constellation-svg {
+  opacity: 1;
+}
+
+html.is-down.is-linked #star-line {
+  stroke-dashoffset: 0;
+}
+
+.text {
+  position: absolute;
+  z-index: 7;
+  font-family: "Gowun Dodum", sans-serif;
+  color: #111;
+  word-break: keep-all;
+  pointer-events: none;
+  transition: color 1.4s ease;
+}
+
+html.is-down .text {
+  color: #fff;
+}
+
+.intro {
+  top: 8vh;
+  left: 5.5vw;
+}
+
+.intro h1 {
+  font-size: 32pt;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.intro p {
+  margin-top: 2.4vh;
+  font-size: 15pt;
+  line-height: 1.6;
+}
+
+.title {
+  right: 5vw;
+  bottom: 6vh;
+  text-align: right;
+  font-size: 30pt;
+  line-height: 1.35;
+}
+
+html.is-down .bg-img,
+html.is-down .cloud-layer,
+html.is-down .airplane-img,
+html.is-down .window-img {
+  filter: brightness(0.58);
+}
+
+.star-labels {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 8;
+  pointer-events: none;
+  font-family: "Gowun Dodum", sans-serif;
+  font-size: 24px;
+  text-anchor: middle;
+}
+
+.label-click {
+  fill: #ffffa8;
+}
+.label-menu {
+  fill: #ffffdd;
+}
+
+.label-click,
+.label-menu {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+html.is-down:not(.is-linked) .label-click {
+  opacity: 1;
+}
+
+html.is-down.is-linked .label-menu {
+  opacity: 1;
+  transition-delay: 1.2s;
+}
+
+#work-trigger {
+  position: absolute;
+  left: calc(50% - max(46.56vw, 82.78vh));
+  top: calc(50% + max(7.6vw, 13.52vh));
+  width: max(4vw, 7vh);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  z-index: 10;
+  cursor: pointer;
+  visibility: hidden;
+}
+
+html.is-down.is-linked #work-trigger {
+  visibility: visible;
+}
+
+.gallery {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+}
+
+#status .gallery img {
+  object-fit: contain;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-80px, 50px);
+  transition:
+    opacity 0.4s,
+    transform 0.5s,
+    visibility 0.5s;
+}
+
+html.is-gallery #status .works img,
+html.is-goods #status .goods img {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, 0);
+}
+
+#status .gallery img:nth-child(2) {
+  transition-delay: 0.15s;
+}
+#status .gallery img:nth-child(3) {
+  transition-delay: 0.3s;
+}
+#status .gallery img:nth-child(4) {
+  transition-delay: 0.45s;
+}
+
+#goods-trigger {
+  position: absolute;
+  left: calc(50% - max(6.98vw, 12.41vh));
+  top: calc(50% - max(7.92vw, 14.07vh));
+  width: max(4vw, 7vh);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  z-index: 10;
+  cursor: pointer;
+  visibility: hidden;
+}
+
+html.is-down.is-linked #goods-trigger {
+  visibility: visible;
+}
+
+#fair-link {
+  position: absolute;
+  left: calc(50% + max(38.33vw, 68.15vh));
+  top: calc(50% - max(2.34vw, 4.17vh));
+  width: max(4vw, 7vh);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: 10;
+  cursor: pointer;
+  visibility: hidden;
+}
+
+html.is-down.is-linked #fair-link {
+  visibility: visible;
+}
+
+#sns-trigger {
+  position: absolute;
+  left: calc(50% + max(42.29vw, 75.19vh));
+  top: calc(50% - max(20.42vw, 36.3vh));
+  width: max(4vw, 7vh);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  z-index: 10;
+  cursor: pointer;
+  visibility: hidden;
+}
+
+html.is-down.is-linked #sns-trigger {
+  visibility: visible;
+}
+
+.sns-menu {
+  position: absolute;
+  right: 24px;
+  top: calc(50% - max(20.42vw, 36.3vh) + 70px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 11;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(120%);
+  transition:
+    opacity 0.4s,
+    transform 0.5s,
+    visibility 0.5s;
+}
+
+.sns-menu a {
+  padding: 10px 24px;
+  border-radius: 30px;
+  background: #ffffdd;
+  color: #26303a;
+  font-family: "Gowun Dodum", sans-serif;
+  text-align: center;
+  text-decoration: none;
+}
+
+html.is-sns .sns-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+#pen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+  pointer-events: none;
+}
+
+body {
+  user-select: none;
+}
