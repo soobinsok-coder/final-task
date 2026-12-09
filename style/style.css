@@ -518,3 +518,10 @@ html.is-sns .sns-menu {
 body {
   user-select: none;
 }
+
+.contact {
+  left: 5.5vw;
+  bottom: 6vh;
+  font-size: 11pt;
+  line-height: 1.8;
+}
